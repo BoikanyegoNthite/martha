@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridgerton-Inspired Digital Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f7f1e6;
+      --gold: #c2a14d;
+      --sage: #7c8c6a;
+      --ink: #2c2a26;
+      --paper: #efe6d3;
+      --wax: #8b1e1e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      color: var(--ink);
+      overflow: hidden;
+      background:
+        url('https://www.transparenttextures.com/patterns/old-paper.png'),
+        radial-gradient(circle at top, #f6efdc, #e6ddc8);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,230,180,0.18), transparent 60%);
+      animation: flicker 4s infinite ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes flicker {
+      0%,100% { opacity: 0.45; }
+      50% { opacity: 0.7; }
+    }
+
+    .candle {
+      position: fixed;
+      bottom: 40px;
+      left: 40px;
+      width: 18px;
+      height: 80px;
+      background: #eee;
+      border-radius: 6px;
+      box-shadow: inset 0 -8px 10px rgba(0,0,0,0.15);
+      z-index: 5;
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 22px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ffb347, #ff8c00);
+      border-radius: 50%;
+      animation: flame 0.15s infinite alternate;
+    }
+
+    @keyframes flame {
+      from { transform: translateX(-50%) scale(1); }
+      to { transform: translateX(-50%) scale(1.1); }
+    }
+
+    .open-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #2c2a26, #4a463f);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream);
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      cursor: pointer;
+      z-index: 10;
+      transition: opacity 1s ease;
+      gap: 2rem;
+    }
+
+    .open-overlay.hidden { opacity: 0; pointer-events: none; }
+
+    .envelope {
+      width: 240px;
+      height: 160px;
+      position: relative;
+      background: var(--paper);
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.35);
+      perspective: 800px;
+    }
+
+    .envelope-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: var(--paper);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 2px solid var(--gold);
+      transform-origin: top;
+      transition: transform 1s ease;
+      z-index: 3;
+    }
+
+    body.open .envelope-top { transform: rotateX(140deg); }
+
+    .letter {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      height: 140px;
+      background: var(--cream);
+      border: 1px solid var(--gold);
+      transition: transform 1.2s ease;
+      z-index: 2;
+    }
+
+    body.open .letter { transform: translate(-50%, -120px); }
+
+    .wax {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, #b22222, var(--wax));
+      border-radius: 50%;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.6);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+      z-index: 4;
+    }
+
+    body.open .wax { transform: translate(-50%, -50%) scale(1.6) rotate(25deg); opacity: 0; }
+
+    .invitation {
+      background: var(--cream);
+      width: 90%;
+      max-width: 600px;
+      padding: 3rem 2.5rem;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 1.4s ease-in-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    body.open .invitation { transform: scaleY(1); }
+
+    .host { font-family: 'Great Vibes', cursive; font-size: 2.8rem; }
+
+    .guest-wrap {
+      position: relative;
+      display: inline-block;
+      margin: 1.5rem 0;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+    }
+
+    .quill {
+      position: absolute;
+      right: -30px;
+      top: 8px;
+      font-size: 1.4rem;
+      animation: quillFloat 0.5s infinite alternate;
+    }
+
+    @keyframes quillFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(5px); }
+    }
+
+    .ink-blot {
+      width: 10px;
+      height: 10px;
+      background: var(--ink);
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 6px;
+      animation: blot 0.4s ease-out forwards;
+    }
+
+    @keyframes blot {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1.2); opacity: 1; }
+    }
+
+    button {
+      background: transparent;
+      border: 2px solid var(--gold);
+      padding: 0.7rem 2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--gold); color: #fff; }
+
+    .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      margin-top: 2rem;
+      opacity: 0;
+      transition: opacity 1.5s ease 1.2s;
+    }
+
+    body.open .signature { opacity: 1; }
+
+    footer { margin-top: 2rem; font-size: 0.8rem; letter-spacing: 1px; color: #777; }
+
+    .subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      color: var(--sage);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 1.4s ease, transform 1.4s ease;
+    }
+
+    body.open .subtitle {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.8s;
+    }
+
+    .flourish {
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0.8rem auto 1.2rem;
+      opacity: 0;
+      transition: width 1.2s ease, opacity 1.2s ease;
+    }
+
+    body.open .flourish {
+      width: 140px;
+      opacity: 1;
+      transition-delay: 1.2s;
+    }
+
+    .tap-music {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--gold);
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 20;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="candle"><div class="flame"></div></div>
+
+<div class="open-overlay" id="overlay">
+  <div class="envelope">
+    <div class="envelope-top"></div>
+    <div class="letter"></div>
+    <div class="wax"></div>
+  </div>
+  <span>Tap the Envelope to Open ✉️</span>
+</div>
+
+<audio id="bgMusic" preload="auto" playsinline>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c8dbf8c8e.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="waxSound" preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_aa0e9c6f9f.mp3" type="audio/mpeg">
+</audio>
+
+<div class="invitation">
+  <div class="host">Lady Martha</div>
+  <div class="subtitle">requests the pleasure of your company</div>
+  <div class="flourish"></div>
+
+  <div class="guest-wrap"><span id="inkText"></span><span class="quill">🖋️</span></div>
+
+  <h1>A Most Elegant Soirée</h1>
+
+  <p class="details">
+    You are cordially invited to an evening of refinement,<br />
+    whispered secrets, and enchanting company.<br /><br />
+    <strong>Date:</strong> Saturday, 13 march 2026<br />
+    <strong>Time:</strong> 6 o’clock in the evening<br />
+    <strong>Venue:</strong> The African Village
+  </p>
+
+  <div class="flourish"></div>
+  <button id="rsvpBtn">Confirm Attendance</button>
+
+  <div class="signature">— Lady Martha</div>
+  <footer>Dress Code: Regency Elegance · Gloves & Grace Encouraged</footer>
+</div>
+
+<div class="tap-music" id="tapMusic">Tap for Music 🎻</div>
+
+<script>
+  const overlay = document.getElementById('overlay');
+  const music = document.getElementById('bgMusic');
+  const waxSound = document.getElementById('waxSound');
+  const tapMusic = document.getElementById('tapMusic');
+  const rsvpBtn = document.getElementById('rsvpBtn');
+
+  overlay.addEventListener('click', () => {
+    document.body.classList.add('open');
+    overlay.classList.add('hidden');
+    setTimeout(() => overlay.remove(), 900);
+
+    waxSound.volume = 0.4;
+    waxSound.play().catch(() => {});
+
+    music.volume = 0;
+    music.play().then(() => {
+      let v = 0;
+      const fade = setInterval(() => {
+        v += 0.05;
+        music.volume = Math.min(v, 0.6);
+        if (v >= 0.6) clearInterval(fade);
+      }, 150);
+    }).catch(() => tapMusic.style.display = 'block');
+
+    tapMusic.onclick = () => {
+      music.play();
+      tapMusic.style.display = 'none';
+    };
+
+    // Ink writing
+    const text = 'Honoured Guest';
+    const ink = document.getElementById('inkText');
+    let i = 0;
+    const write = setInterval(() => {
+      ink.textContent += text[i];
+      i++;
+      if (i === text.length) {
+        clearInterval(write);
+        const blot = document.createElement('span');
+        blot.className = 'ink-blot';
+        ink.appendChild(blot);
+        document.querySelector('.quill').style.display = 'none';
+      }
+    }, 120);
+  });
+
+  rsvpBtn.addEventListener('click', () => {
+    const phoneNumber = '27722826832';
+    const message = encodeURIComponent('Your presence has been noted with great delight ✨');
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+  });
+</script>
+</body>
+</html>
